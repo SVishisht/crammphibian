@@ -1,0 +1,44 @@
+name: pages
+
+# Builds the landing page in site/ and publishes it to GitHub Pages.
+# Screenshots, frog sprites and the pixel font are copied from where the app keeps
+# them, so the site always matches the app.
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - docs/**
+      - crammphibian/assets/frog/**
+      - crammphibian/assets/fonts/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site/img _site/frog _site/fonts
+          cp -r site/. _site/
+          cp docs/*.png docs/*.gif _site/img/
+          cp crammphibian/assets/frog/*.png _site/frog/
+          cp crammphibian/assets/fonts/PixelifySans.woff2 _site/fonts/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4

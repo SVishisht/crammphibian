@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crammphibian · your offline exam study buddy</title>
+<meta name="description" content="Load your lecture PDFs and slides, then ask questions, make revision notes, quiz yourself and build flashcards. Every answer cited to the exact page or slide, running entirely on your own computer.">
+<meta property="og:title" content="Crammphibian">
+<meta property="og:description" content="Your offline exam study buddy. Answers cited to the exact page or slide, running locally with Ollama.">
+<meta property="og:image" content="https://svishisht.github.io/crammphibian/img/ask.png">
+<link rel="icon" type="image/png" href="frog/idle.png">
+<link rel="preload" href="fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img class="px" src="frog/idle.png" alt="" width="40" height="40">Crammphibian</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#modes">Study modes</a>
+    <a href="#crammy">Crammy</a>
+    <a href="#install">Install</a>
+    <a class="key key-sm" href="https://github.com/SVishisht/crammphibian">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">Your offline exam study buddy</p>
+      <h1>Cram smarter with a frog in your corner.</h1>
+      <p class="lede">Load all your lecture PDFs and PowerPoint slides, then ask questions, make revision notes, quiz yourself and build flashcards. Every answer is <strong>cited to the exact page or slide</strong>, and it all runs on your own laptop.</p>
+      <div class="ctas">
+        <a class="key key-green" href="#install">Get started</a>
+        <a class="key" href="https://github.com/SVishisht/crammphibian">View on GitHub</a>
+      </div>
+      <p class="fine">Free and open source · No account · No API key</p>
+    </div>
+    <figure class="shot hero-shot">
+      <img src="img/ask.png" alt="Crammphibian answering 'Explain the Krebs cycle step by step' with citations, Crammy the frog in the corner" width="1300" height="950">
+    </figure>
+  </section>
+
+  <section class="quote">
+    <p>“Explain the Krebs cycle step by step” → an answer built only from your notes, citing <em>Biology Lecture 3.pdf, p. 2</em> and <em>Week 4 slides.pptx, slide 7</em>.</p>
+  </section>
+
+  <section id="features">
+    <h2>Why Crammphibian</h2>
+    <div class="grid">
+      <article class="card"><h3>Private &amp; offline</h3><p>Your files never leave your laptop. Models run locally through Ollama.</p></article>
+      <article class="card"><h3>Cited answers</h3><p>Every claim points to the file and page or slide it came from, so you can check it.</p></article>
+      <article class="card"><h3>PDFs &amp; PowerPoints</h3><p>Reads <code>.pdf</code> and <code>.pptx</code>, including tables and speaker notes.</p></article>
+      <article class="card"><h3>Smart search</h3><p>Semantic plus keyword search finds passages by meaning <em>and</em> by exact terms like formula names.</p></article>
+      <article class="card"><h3>One course per subject</h3><p>Keep BIO 101 and ECON 200 apart. Indexes are saved, so you add files once.</p></article>
+      <article class="card"><h3>Light on laptops</h3><p>A lite setup needs under 1 GB of RAM. Search-only mode skips the AI entirely.</p></article>
+    </div>
+  </section>
+
+  <section id="modes">
+    <h2>Four ways to study</h2>
+    <div class="modes">
+      <figure class="mode">
+        <img src="img/ask.png" alt="Ask mode" loading="lazy" width="1300" height="950">
+        <figcaption><b>Ask</b> Chat with your notes, with follow-up questions.</figcaption>
+      </figure>
+      <figure class="mode">
+        <img src="img/notes.png" alt="Notes mode" loading="lazy" width="1300" height="950">
+        <figcaption><b>Notes</b> Revision notes with key ideas, terms, formulas and likely exam questions. Download as Markdown.</figcaption>
+      </figure>
+      <figure class="mode">
+        <img src="img/quiz.png" alt="Quiz me mode" loading="lazy" width="1300" height="950">
+        <figcaption><b>Quiz me</b> Multiple-choice questions with scoring and the page each answer comes from.</figcaption>
+      </figure>
+      <figure class="mode">
+        <img src="img/flashcards.png" alt="Flashcards mode" loading="lazy" width="1300" height="950">
+        <figcaption><b>Flashcards</b> Flip cards, exportable to Anki or Quizlet as CSV.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="crammy" class="crammy">
+    <div class="crammy-stage">
+      <button class="frog-btn" id="frog" type="button" aria-label="Poke Crammy for a study tip">
+        <img class="px" id="frog-img" src="frog/idle.png" alt="Crammy the pixel frog" width="160" height="160">
+      </button>
+      <img class="px pad" src="frog/lilypad.png" alt="" width="240" height="60">
+      <p class="bubble" id="bubble" aria-live="polite">Hi, I'm Crammy! Poke me for a tip.</p>
+    </div>
+    <div>
+      <h2>Meet Crammy</h2>
+      <p>A pixel-art frog sits on a lily pad in the corner of the app, like an old-school desktop assistant but smaller and greener.</p>
+      <ul class="ticks">
+        <li><b>Click</b> for a study tip that matches the mode you're in.</li>
+        <li><b>Thinks</b> while your notes are searched and <b>talks</b> while answers stream in.</li>
+        <li><b>Reacts</b> to quiz scores, finished notes and errors.</li>
+        <li><b>Dozes off</b> when you go idle. Sound is off by default.</li>
+        <li>Swap in your own frog by replacing a few PNGs.</li>
+      </ul>
+      <img class="moods" src="img/crammy-moods.png" alt="Crammy's moods: idle, blink, talk, think, happy, sad, sleep" loading="lazy" width="1320" height="240">
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in about 5 minutes</h2>
+    <ol class="steps">
+      <li class="card">
+        <h3><span class="num">1</span> Get the tools</h3>
+        <p>Install <a href="https://www.python.org/downloads/">Python 3.10+</a> and <a href="https://ollama.com/download">Ollama</a>, the free app that runs AI models locally.</p>
+      </li>
+      <li class="card">
+        <h3><span class="num">2</span> Run the installer</h3>
+        <p><a href="https://github.com/SVishisht/crammphibian/archive/refs/heads/main.zip">Download Crammphibian</a>, then in the folder:</p>
+        <pre><code><span class="c"># macOS / Linux</span>
+./install.sh
+
+<span class="c"># Windows (PowerShell)</span>
+powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
+        <p class="fine">Downloads ~2.3 GB of models once and needs about 4 GB free RAM. Add <code>--lite</code> (or <code>-Lite</code>) for a ~450 MB setup that runs in under 1 GB.</p>
+      </li>
+      <li class="card">
+        <h3><span class="num">3</span> Start cramming</h3>
+        <p>Run <code>./start.sh</code> or double-click <code>start.bat</code>. Your browser opens at <code>localhost:8501</code>. Name a course, drop in your files, pick a mode.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <pre class="diagram">PDF pages / slides ──► text per page/slide ──► ~1000-char chunks
+                                                  │
+                      ┌───────────────────────────┴──────────────┐
+                 FAISS vectors (Ollama embeddings)        BM25 keyword index
+                      └──────────── reciprocal rank fusion ──────┘
+                                         │
+                   top passages, numbered [1]..[n] with file + page/slide
+                                         │
+                 local LLM (Ollama) via LangChain ──► answer with [n] citations</pre>
+  </section>
+</main>
+
+<footer>
+  <img class="px" src="frog/sleep.png" alt="" width="48" height="48">
+  <p>Crammphibian is open source on <a href="https://github.com/SVishisht/crammphibian">GitHub</a>. Font: <a href="https://github.com/eifetx/Pixelify-Sans">Pixelify Sans</a> (SIL OFL). Have fun cramming!</p>
+</footer>
+
+<script src="crammy.js" defer></script>
+</body>
+</html>

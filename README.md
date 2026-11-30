@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/SVishisht/crammphibian/actions/workflows/tests.yml/badge.svg)](https://github.com/SVishisht/crammphibian/actions/workflows/tests.yml)
 
-**Your offline exam study buddy.** Load all your lecture PDFs and PowerPoint slides,
+**Your offline exam study buddy.** ([Website](https://svishisht.github.io/crammphibian/)) Load all your lecture PDFs and PowerPoint slides,
 then ask questions, make revision notes, quiz yourself and build flashcards, every
 answer **cited to the exact page or slide**, running entirely on your own computer.
 
